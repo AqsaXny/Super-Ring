@@ -1,5 +1,5 @@
 export const whatsappBase = 'https://wa.me/6282273900408'
-export const whatsappTemplate = (service) => `Halo%20Klinik%20Utama%2C%20saya%20ingin%20tanya%20tentang%20layanan%20${encodeURIComponent(service)}.%20Mohon%20info%20jadwal%20dan%20estimasi%20harga.`
+export const whatsappTemplate = (service) => `Halo%20Super%20Ring%20Baskoro%2C%20saya%20ingin%20tanya%20tentang%20layanan%20${encodeURIComponent(service)}.%20Mohon%20info%20jadwal%20dan%20estimasi%20harga.`
 
 export const navLinks = [
     { label: 'Home', href: '#home' },
@@ -93,10 +93,10 @@ export const woundCare = {
 
 export const certificates = [
     {
-        title: 'Certified Wound Care Specialist',
-        subtitle: 'InWCCA Certification',
+        title: 'Surat Tanda Registrasi (STR) Aktif',
+        subtitle: 'Konsil Kedokteran Indonesia',
         image:
-            '/public/images/dummyImage.jpg',
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuCs9vTVACrCuHJT2nJMdw57dV7ZpPtif5TQiBDCjWVsBh2XeSrLsHqVZCli8M1CDiSVQF6H5dhbUCdCukY_gvkbfLabYiLz0hUAOY4QI5JJbZaCtTLqLyz8G-31x2O2HOLRT-je9rwgivGZ0YznvhW8i6imb9x54cvUapgXdweLAjJZfFGJnGByoJdnflMFnfUKkfM7nr6xU5OTdnifJp1EpHWV-Qx0K23x4RekL26lyTc6LmsWQBQyeQ',
     },
     {
         title: 'Surat Tanda Registrasi (STR) Aktif',
@@ -105,8 +105,8 @@ export const certificates = [
             'https://lh3.googleusercontent.com/aida-public/AB6AXuCs9vTVACrCuHJT2nJMdw57dV7ZpPtif5TQiBDCjWVsBh2XeSrLsHqVZCli8M1CDiSVQF6H5dhbUCdCukY_gvkbfLabYiLz0hUAOY4QI5JJbZaCtTLqLyz8G-31x2O2HOLRT-je9rwgivGZ0YznvhW8i6imb9x54cvUapgXdweLAjJZfFGJnGByoJdnflMFnfUKkfM7nr6xU5OTdnifJp1EpHWV-Qx0K23x4RekL26lyTc6LmsWQBQyeQ',
     },
     {
-        title: 'Pelatihan Sunat Modern',
-        subtitle: 'Advanced Klamp & Cauter Technique',
+        title: 'Certified Wound Care Specialist',
+        subtitle: 'InWCCA Certification',
         image:
             'https://lh3.googleusercontent.com/aida-public/AB6AXuB_gmyQTdM2K82H5Srb_9H4YUsGUx8wT8CIrknuzC9aDJB7bTUZjX7_l7hOWAV8xrY29Tr6qS5brqkii1Sgd9ERpEEl500K-p9FVeHZq2NWFKeew8YcOWpo-uYawtRBcnSFD1Mf-MeLuBWYukZddI3L6AEQG-TSSunZZg-rUuOcPQN4TtH5o82s_QB-DRYDh-zRq6uWyylfMftJAs7d5mwcYDOLyZMOM84-UTDfh-Sb25tGUacG6bOntQ',
     },

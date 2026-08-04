@@ -18,7 +18,7 @@ export default function Certificates() {
                         <button
                             key={certificate.title}
                             type="button"
-                            className="group flex flex-col overflow-hidden rounded-[32px] border border-surface-high bg-surface-bright p-6 text-left shadow-soft transition hover:border-primary hover:shadow-md"
+                            className="group flex w-full flex-col overflow-hidden rounded-[32px] border border-surface-high bg-surface-bright p-6 text-left shadow-soft transition hover:border-primary hover:shadow-md"
                             onClick={() => setActive(index)}
                         >
                             {/* Container Gambar Sertifikat di Card */}
