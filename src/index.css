@@ -1,5 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap');
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&display=swap');
+@config "../tailwind.config.js";
 
 :root {
   color-scheme: light;
@@ -14,11 +15,15 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 * {
@@ -34,4 +39,69 @@ select {
 
 ::selection {
   background: rgba(0, 104, 95, 0.16);
+}
+
+/* Custom semantic utility aliases used across components */
+.bg-surface-container-low {
+  background-color: #f0f3ff;
+}
+
+.bg-surface-container-lowest {
+  background-color: #ffffff;
+}
+
+.bg-surface-container {
+  background-color: #e8eeff;
+}
+
+.bg-surface-container-high {
+  background-color: #dee8ff;
+}
+
+.text-surface-container-highest {
+  color: #cbd8f6;
+}
+
+.border-outline-variant\/20 {
+  border-color: rgba(109, 122, 119, 0.2);
+}
+
+.border-outline-variant\/30 {
+  border-color: rgba(109, 122, 119, 0.3);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(222, 232, 255, 0.9);
+  box-shadow: 0 20px 60px rgba(0, 104, 95, 0.08);
+}
+
+.font-display-lg {
+  font-family: Montserrat, Inter, sans-serif;
+}
+
+.font-headline-sm {
+  font-family: Montserrat, Inter, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.font-body-md {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.font-body-lg {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.font-label-md {
+  font-size: 0.9375rem;
+}
+
+.font-caption {
+  font-size: 0.875rem;
+  line-height: 1.55;
 }

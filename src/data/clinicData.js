@@ -1,4 +1,4 @@
-export const whatsappBase = 'https://wa.me/6282273900408'
+export const whatsappBase = 'https://wa.me/+6282279795023'
 export const whatsappTemplate = (service) => `Halo%20Super%20Ring%20Baskoro%2C%20saya%20ingin%20tanya%20tentang%20layanan%20${encodeURIComponent(service)}.%20Mohon%20info%20jadwal%20dan%20estimasi%20harga.`
 
 export const navLinks = [
@@ -38,7 +38,7 @@ export const services = [
         title: 'Perawatan Luka Modern',
         tags: ['Diabetes/Gangren', 'Dekubitus', 'Post-Op'],
         highlights: [
-            'Moisture Balance',
+            'Berpengalaman',
             'Cegah Amputasi',
             'Higienis',
         ],
@@ -93,23 +93,41 @@ export const woundCare = {
 
 export const certificates = [
     {
-        title: 'Surat Tanda Registrasi (STR) Aktif',
-        subtitle: 'Konsil Kedokteran Indonesia',
-        image:
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuCs9vTVACrCuHJT2nJMdw57dV7ZpPtif5TQiBDCjWVsBh2XeSrLsHqVZCli8M1CDiSVQF6H5dhbUCdCukY_gvkbfLabYiLz0hUAOY4QI5JJbZaCtTLqLyz8G-31x2O2HOLRT-je9rwgivGZ0YznvhW8i6imb9x54cvUapgXdweLAjJZfFGJnGByoJdnflMFnfUKkfM7nr6xU5OTdnifJp1EpHWV-Qx0K23x4RekL26lyTc6LmsWQBQyeQ',
+        title: 'Pengembangan Profesi Berkelanjutan (PPO) Aktif',
+        subtitle: 'Pelatihan Ilmu Keperawatan Indonesia (PIKI)',
+        image:'src/assets/certi1.jpg',
     },
     {
-        title: 'Surat Tanda Registrasi (STR) Aktif',
-        subtitle: 'Konsil Kedokteran Indonesia',
-        image:
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuCs9vTVACrCuHJT2nJMdw57dV7ZpPtif5TQiBDCjWVsBh2XeSrLsHqVZCli8M1CDiSVQF6H5dhbUCdCukY_gvkbfLabYiLz0hUAOY4QI5JJbZaCtTLqLyz8G-31x2O2HOLRT-je9rwgivGZ0YznvhW8i6imb9x54cvUapgXdweLAjJZfFGJnGByoJdnflMFnfUKkfM7nr6xU5OTdnifJp1EpHWV-Qx0K23x4RekL26lyTc6LmsWQBQyeQ',
-    },
-    {
-        title: 'Certified Wound Care Specialist',
+        title: 'Certified Wound Care Clinician Associate Program',
         subtitle: 'InWCCA Certification',
         image:
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuB_gmyQTdM2K82H5Srb_9H4YUsGUx8wT8CIrknuzC9aDJB7bTUZjX7_l7hOWAV8xrY29Tr6qS5brqkii1Sgd9ERpEEl500K-p9FVeHZq2NWFKeew8YcOWpo-uYawtRBcnSFD1Mf-MeLuBWYukZddI3L6AEQG-TSSunZZg-rUuOcPQN4TtH5o82s_QB-DRYDh-zRq6uWyylfMftJAs7d5mwcYDOLyZMOM84-UTDfh-Sb25tGUacG6bOntQ',
+            'src/assets/certi2.jpg',
     },
+    {
+        title: 'Fundamental Hipnosis and Hipno Sunat',
+        subtitle: 'Sunathrone Indonesia',
+        image:
+            'src/assets/certi3.jpg',
+    },
+    {
+        title: 'Certidfied Hipno Sunat (C.HSn)',
+        subtitle: 'The Indonesian Mind Of Hypnotherapy (IMH)',
+        image:
+            'src/assets/certi4.jpg',
+    },
+    {
+        title: 'Sunathrone Circumicision Methode Training',
+        subtitle: 'Sunathrone Indonesia',
+        image:
+            'src/assets/certi5.jpg',
+    },
+    {
+        title: 'Certified Superring Indonesia (C.SI)',
+        subtitle: 'LKP Sunat Modern Indonesia Herbal Academy Indonesia',
+        image:
+            'src/assets/certi6.jpg',
+    },
+    
 ]
 
 export const gallery = [
@@ -124,18 +142,21 @@ export const testimonials = [
             'Pelayanan homecare sangat nyaman. Proses sunat anak saya cepat dan alat terlihat sangat steril.',
         name: 'Ibu Sarah',
         detail: 'Sunat Anak',
+        photo: 'src/assets/testimoni_sunat4.jpeg',
     },
     {
         quote:
             'Perawatan luka diabetes bapak saya memudahkannya. Tim sangat komunikatif dan profesional.',
         name: 'Bpk. Ahmad',
-        detail: 'Wound Care Homecare',
+        detail: 'Sunat Anak',
+        photo: 'src/assets/testimoni_sunat2.jpeg',
     },
     {
         quote:
             'Layanan sangat ramah dan cepat. Tessa menjaga semua protokol kebersihan dengan baik.',
         name: 'Keluarga Tono',
-        detail: 'Sunat & Homecare',
+        detail: 'Sunat Anak',
+        photo: 'src/assets/testimoni_sunat3.jpeg',
     },
 ]
 
@@ -148,12 +169,12 @@ export const faqs = [
     {
         question: 'Berapa lama waktu pemulihan setelah perawatan luka?',
         answer:
-            'Pemulihan tergantung kondisi masing-masing pasien, namun perawatan moisture balance membantu mempercepat penyembuhan dengan meminimalkan iritasi.',
+            'Pemulihan tergantung kondisi masing-masing pasien, namun dengan perawatan yang tepat, pemulihan bisa lebih cepat dengan meminimalkan iritasi.',
     },
     {
-        question: 'Apakah homecare tersedia di luar Jakarta Selatan?',
+        question: 'Apakah homecare tersedia di luar Mukomuko?',
         answer:
-            'Layanan homecare kami saat ini melayani Jakarta Selatan, Jakarta Barat, dan Kota Depok dengan jadwal kunjungan yang fleksibel.',
+            'Layanan homecare kami saat ini melayani area Mukomuko dan diluar wilayah tersebut perlu dilakukan Janji Temu terlebih dahulu.',
     },
     {
         question: 'Bagaimana transparansi harga dan konsultasi?',
@@ -163,9 +184,9 @@ export const faqs = [
 ]
 
 export const contact = {
-    address: 'Jl. Kesehatan Raya No. 123, Kebayoran Baru, Jakarta Selatan, 12190',
-    hours: 'Senin - Sabtu: 08:00 - 20:00 WIB | Minggu: Dengan Perjanjian',
-    coverage: ['Jakarta Selatan', 'Jakarta Barat', 'Kota Depok'],
+    address: 'Toko Obat Akhtar Farma dan Sunat Modern, Marga Mulya Sakti, Mukomuko, Bengkulu',
+    hours: 'Setiap Hari: 07:00 - 22:00 WIB',
+    coverage: ['Mukomuko dan sekitarnya'],
     disclaimer:
         'Informasi medis bersifat edukatif, penanganan akhir disesuaikan hasil pemeriksaan langsung.',
 }

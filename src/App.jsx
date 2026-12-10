@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { MessageCircle } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import DualServices from './components/DualServices'
@@ -5,37 +7,61 @@ import PractitionerProfile from './components/PractitionerProfile'
 import CircumcisionMethods from './components/CircumcisionMethods'
 import WoundCareSection from './components/WoundCareSection'
 import Certificates from './components/Certificates'
-import Gallery from './components/Gallery'
 import Testimonials from './components/Testimonials'
 import FAQSection from './components/FAQSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
+import WhatsAppConsultModal from './components/WhatsAppConsultModal'
+import ScheduleRecapModal from './components/ScheduleRecapModal'
 
 function App() {
+  const [consultOpen, setConsultOpen] = useState(false)
+  const [consultStep, setConsultStep] = useState('choose')
+  const [recapOpen, setRecapOpen] = useState(false)
+
+  const openConsult = (initialStep = 'choose') => {
+    setConsultStep(initialStep)
+    setConsultOpen(true)
+  }
+
   return (
-    <div className="min-h-screen bg-surface text-on-surface antialiased">
-      <Navbar />
+    <div className="min-h-screen overflow-x-clip bg-surface text-on-surface antialiased">
+      <Navbar onOpenConsult={() => openConsult('choose')} />
       <main>
-        <Hero />
-        <DualServices />
+        <Hero onOpenConsult={() => openConsult('choose')} />
+        <DualServices onOpenConsult={() => openConsult('choose')} />
         <PractitionerProfile />
         <CircumcisionMethods />
         <WoundCareSection />
         <Certificates />
-        <Gallery />
         <Testimonials />
         <FAQSection />
-        <ContactSection />
+        <ContactSection onOpenConsult={openConsult} />
       </main>
-      <Footer />
-      <a
-        href="https://wa.me/6281234567890?text=Halo%20Klinik%20Utama%2C%20saya%20ingin%20konsultasi%20layanan%20medis%20Anda"
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-3 rounded-full bg-accent px-5 py-4 text-sm font-semibold text-on-cta shadow-soft transition hover:bg-accent-container"
+      <Footer onOpenRecap={() => setRecapOpen(true)} />
+
+      <button
+        type="button"
+        onClick={() => openConsult('choose')}
+        className="fixed bottom-4 right-4 z-50 inline-flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-full bg-accent px-4 py-3 text-xs font-semibold text-on-cta shadow-soft transition hover:scale-[1.02] hover:bg-accent-container active:scale-[0.98] sm:bottom-6 sm:right-6 sm:px-5 sm:py-3.5 sm:text-sm"
       >
-        Hubungi WhatsApp
-      </a>
+        <MessageCircle size={18} className="shrink-0" />
+        <span className="truncate">Hubungi WhatsApp</span>
+      </button>
+
+      {consultOpen && (
+        <WhatsAppConsultModal
+          isOpen={consultOpen}
+          onClose={() => setConsultOpen(false)}
+          initialStep={consultStep}
+        />
+      )}
+      {recapOpen && (
+        <ScheduleRecapModal
+          isOpen={recapOpen}
+          onClose={() => setRecapOpen(false)}
+        />
+      )}
     </div>
   )
 }
