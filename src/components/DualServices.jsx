@@ -75,7 +75,7 @@ export default function DualServices({ onOpenConsult }) {
                     </a>
                     <button
                       type="button"
-                      onClick={onOpenConsult}
+                      onClick={() => onOpenConsult('sunat-form')}
                       className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-container"
                     >
                       <span>Daftar via WhatsApp</span>
@@ -85,7 +85,7 @@ export default function DualServices({ onOpenConsult }) {
                 ) : (
                   <button
                     type="button"
-                    onClick={onOpenConsult}
+                    onClick={() => onOpenConsult('choose')}
                     className="mt-auto inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-secondary px-6 py-3 text-center text-sm font-semibold text-secondary transition-colors hover:bg-secondary hover:text-white"
                   >
                     <span>Konsultasi Luka via WhatsApp</span>

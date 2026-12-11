@@ -26,6 +26,8 @@ const HEADERS = [
   'Ukuran Celana Dalam',
   'Obat (Pil/Sirup)',
   'Metode Sunat',
+  'Paket / Bonus',
+  'Estimasi Harga',
   'Status',
 ]
 
@@ -68,6 +70,8 @@ function doPost(e) {
       data.ukuranCelana || '-',
       data.obat || '-',
       data.metodeSunat || '-',
+      data.jenisBonus || '-',
+      data.estimasiHarga || '-',
       data.status || 'Terjadwal via Web',
     ])
 

@@ -112,7 +112,7 @@ export default function ContactSection({ onOpenConsult }) {
                     Sunat Modern
                   </span>
                   <span className="mt-1 text-xs leading-relaxed text-on-surface-variant">
-                    Isi daftar pasien, jadwal, ukuran celana, obat &amp; metode.
+                    Pilih metode, bonus Mobil Remot, jadwal, ukuran celana &amp; obat.
                   </span>
                 </button>
 

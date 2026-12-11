@@ -368,7 +368,15 @@ export default function ScheduleRecapModal({ isOpen, onClose }) {
                             </td>
                             <td className="px-4 py-3 text-xs text-on-surface-variant">
                               {item.jenisLayanan === 'Sunat Modern'
-                                ? `${item.metodeSunat} • ${item.obat} • Celana ${item.ukuranCelana}`
+                                ? `${item.metodeSunat} • ${item.obat} • Celana ${item.ukuranCelana}${
+                                    item.jenisBonus && item.jenisBonus !== '-'
+                                      ? ` • ${item.jenisBonus}`
+                                      : ''
+                                  }${
+                                    item.estimasiHarga && item.estimasiHarga !== '-'
+                                      ? ` (${item.estimasiHarga})`
+                                      : ''
+                                  }`
                                 : item.status}
                             </td>
                             <td className="px-4 py-3 text-right">
@@ -426,6 +434,12 @@ export default function ScheduleRecapModal({ isOpen, onClose }) {
                               <strong className="text-on-surface">Detail:</strong>{' '}
                               {item.metodeSunat} • {item.obat} • Celana {item.ukuranCelana} • BB{' '}
                               {item.beratBadan}
+                              {item.jenisBonus && item.jenisBonus !== '-'
+                                ? ` • ${item.jenisBonus}`
+                                : ''}
+                              {item.estimasiHarga && item.estimasiHarga !== '-'
+                                ? ` (${item.estimasiHarga})`
+                                : ''}
                             </p>
                           )}
                         </div>

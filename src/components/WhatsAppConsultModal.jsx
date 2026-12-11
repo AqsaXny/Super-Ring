@@ -2,15 +2,26 @@ import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   Calendar,
+  Check,
   CheckCircle2,
   Clock,
   ExternalLink,
+  Gift,
   HeartPulse,
   MessageCircle,
   Scissors,
   Send,
+  ShieldCheck,
+  Sparkles,
+  Star,
   X,
 } from 'lucide-react'
+import {
+  getSunatPackageSelection,
+  rcCarFallbackImage,
+  rcCarTemplateImages,
+  sunatMethodPackages,
+} from '../data/clinicData'
 import {
   buildPerawatanLukaWhatsAppUrl,
   buildSunatWhatsAppMessage,
@@ -22,7 +33,7 @@ import {
 
 const UKURAN_OPTIONS = ['S', 'M', 'L', 'XL', 'XXL', 'Custom']
 const OBAT_OPTIONS = ['Pil', 'Sirup']
-const METODE_OPTIONS = ['Jahit', 'Ring', 'Lem']
+const METODE_LIST = Object.values(sunatMethodPackages)
 
 const INITIAL_FORM = {
   nama: '',
@@ -34,12 +45,22 @@ const INITIAL_FORM = {
   ukuranCelana: 'M',
   ukuranCelanaCustom: '',
   obat: 'Sirup',
-  metodeSunat: 'Ring',
+  metodeSunat: 'Ring / Klamp',
+  bonusId: 'mobil-remot-sedang',
 }
 
-export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'choose' }) {
+export default function WhatsAppConsultModal({
+  isOpen,
+  onClose,
+  initialStep = 'choose',
+  initialPrefill = null,
+}) {
   const [step, setStep] = useState(initialStep)
-  const [form, setForm] = useState(INITIAL_FORM)
+  const [form, setForm] = useState(() => ({
+    ...INITIAL_FORM,
+    ...(initialPrefill?.metodeSunat ? { metodeSunat: initialPrefill.metodeSunat } : {}),
+    ...(initialPrefill?.bonusId ? { bonusId: initialPrefill.bonusId } : {}),
+  }))
   const [errors, setErrors] = useState({})
   const [waResult, setWaResult] = useState({ url: '', preview: '', service: '' })
 
@@ -59,6 +80,8 @@ export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'c
 
   if (!isOpen) return null
 
+  const { methodPkg, bonus } = getSunatPackageSelection(form.metodeSunat, form.bonusId)
+
   const updateField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }))
     if (errors[key]) {
@@ -68,6 +91,30 @@ export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'c
         return next
       })
     }
+  }
+
+  const handleSelectMethod = (metodeId) => {
+    const nextPkg = sunatMethodPackages[metodeId]
+    setForm((prev) => ({
+      ...prev,
+      metodeSunat: metodeId,
+      bonusId: nextPkg?.supportsBonus ? prev.bonusId || 'mobil-remot-sedang' : 'tanpa-hadiah',
+    }))
+    if (errors.metodeSunat) {
+      setErrors((prev) => {
+        const next = { ...prev }
+        delete next.metodeSunat
+        return next
+      })
+    }
+  }
+
+  const handleUpgradeToBonusMethod = (targetMethod = 'Ring / Klamp') => {
+    setForm((prev) => ({
+      ...prev,
+      metodeSunat: targetMethod,
+      bonusId: 'mobil-remot-sedang',
+    }))
   }
 
   const handleSelectPerawatanLuka = () => {
@@ -114,8 +161,15 @@ export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'c
     e.preventDefault()
     if (!validateSunatForm()) return
 
-    const waUrl = buildSunatWhatsAppUrl(form)
-    const messagePreview = buildSunatWhatsAppMessage(form)
+    const selection = getSunatPackageSelection(form.metodeSunat, form.bonusId)
+    const enrichedForm = {
+      ...form,
+      bonusLabel: selection.bonus.whatsappLabel,
+      estimasiHarga: selection.bonus.priceFormatted,
+    }
+
+    const waUrl = buildSunatWhatsAppUrl(enrichedForm)
+    const messagePreview = buildSunatWhatsAppMessage(enrichedForm)
     const ukuranFinal =
       form.ukuranCelana === 'Custom'
         ? form.ukuranCelanaCustom.trim()
@@ -132,6 +186,8 @@ export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'c
       ukuranCelana: ukuranFinal,
       obat: form.obat,
       metodeSunat: form.metodeSunat,
+      jenisBonus: selection.bonus.includeText,
+      estimasiHarga: selection.bonus.priceFormatted,
       status: 'Menunggu Konfirmasi WA',
     })
 
@@ -218,7 +274,7 @@ export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'c
                     Sunat Modern
                   </span>
                   <span className="mt-1.5 text-xs leading-relaxed text-on-surface-variant sm:text-sm">
-                    Isi daftar data pasien, jadwal, ukuran celana, obat, &amp; metode sunat (Jahit/Ring/Lem), lalu kirim otomatis ke WhatsApp admin.
+                    Pilih metode (Ring/Klamp, Sealer/Lem, Manual/Jahit), bonus Mobil Remot, jadwal &amp; data pasien, lalu kirim ke WhatsApp admin.
                   </span>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
                     Isi Daftar Sunat Modern &rarr;
@@ -248,9 +304,9 @@ export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'c
           )}
 
           {step === 'sunat-form' && (
-            <form id="sunat-booking-form" onSubmit={handleSubmitSunat} className="space-y-4">
+            <form id="sunat-booking-form" onSubmit={handleSubmitSunat} className="space-y-5">
               <div className="rounded-2xl bg-primary/5 px-4 py-3 text-xs leading-relaxed text-primary sm:text-sm">
-                Lengkapi seluruh data di bawah ini. Setelah selesai, data akan otomatis direkap ke jadwal klinik dan membuka WhatsApp Anda menuju nomor Admin.
+                Lengkapi data pasien serta pilih metode &amp; paket bonus yang diinginkan. Semua paket sudah termasuk <strong>Celana Dalam Sunat</strong>.
               </div>
 
               {/* Nama & Umur */}
@@ -434,32 +490,221 @@ export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'c
                 {errors.obat && <p className="mt-1 text-xs text-red-600">{errors.obat}</p>}
               </div>
 
-              {/* Metode sunat */}
+              {/* Langkah 1: Metode sunat */}
               <div>
-                <span className="mb-1.5 block text-xs font-semibold text-on-surface sm:text-sm">
-                  Metode Sunat (Jahit / Ring / Lem) <span className="text-red-600">*</span>
+                <span className="mb-2 block text-xs font-semibold text-on-surface sm:text-sm">
+                  Pilih Metode Sunat <span className="text-red-600">*</span>
                 </span>
-                <div className="grid grid-cols-3 gap-2.5">
-                  {METODE_OPTIONS.map((metode) => {
-                    const active = form.metodeSunat === metode
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {METODE_LIST.map((item) => {
+                    const active = form.metodeSunat === item.id
                     return (
                       <button
-                        key={metode}
+                        key={item.id}
                         type="button"
-                        onClick={() => updateField('metodeSunat', metode)}
-                        className={`min-h-[44px] rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
+                        onClick={() => handleSelectMethod(item.id)}
+                        className={`relative flex flex-col items-start rounded-2xl border-2 p-3.5 text-left transition ${
                           active
-                            ? 'border-primary bg-primary text-white shadow-sm'
-                            : 'border-surface-high bg-white text-on-surface hover:border-primary/50'
+                            ? 'border-primary bg-primary/[0.06] shadow-sm'
+                            : 'border-surface-high bg-white hover:border-primary/40'
                         }`}
                       >
-                        {metode}
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                              item.supportsBonus
+                                ? 'bg-accent/15 text-accent'
+                                : 'bg-surface-low text-on-surface-variant'
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                          {active && (
+                            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white">
+                              <Check size={12} />
+                            </span>
+                          )}
+                        </div>
+                        <span className="mt-2 text-sm font-bold text-on-surface">
+                          {item.label}
+                        </span>
+                        <span className="mt-0.5 text-xs font-bold text-primary">
+                          {item.priceLabel}
+                        </span>
+                        <span className="mt-1 text-[11px] leading-snug text-on-surface-variant">
+                          {item.shortDesc}
+                        </span>
                       </button>
                     )
                   })}
                 </div>
                 {errors.metodeSunat && (
                   <p className="mt-1 text-xs text-red-600">{errors.metodeSunat}</p>
+                )}
+              </div>
+
+              {/* Langkah 2: Pilihan Bonus Hadiah Sunat */}
+              <div className="rounded-2xl border border-surface-high bg-surface p-4">
+                {methodPkg.supportsBonus ? (
+                  <div>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent sm:text-sm">
+                          <Gift size={16} />
+                          <span>Pilih Paket Bonus Si Kecil</span>
+                        </p>
+                        <p className="mt-0.5 text-xs text-on-surface-variant">
+                          Mayoritas orang tua memilih paket dengan Mobil Remot agar anak semangat &amp; tidak takut!
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      {methodPkg.bonuses.map((item) => {
+                        const active = bonus.id === item.id
+                        const hasImage = Boolean(item.image)
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => updateField('bonusId', item.id)}
+                            className={`group relative flex flex-col overflow-hidden rounded-2xl border-2 text-left transition ${
+                              active
+                                ? item.recommended
+                                  ? 'border-accent bg-amber-50/70 shadow-md ring-2 ring-accent/20'
+                                  : 'border-primary bg-white shadow-md ring-2 ring-primary/15'
+                                : 'border-surface-high bg-white hover:border-primary/40'
+                            }`}
+                          >
+                            {hasImage ? (
+                              <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-low">
+                                <img
+                                  src={item.image}
+                                  alt={item.title}
+                                  className="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105"
+                                  onError={(e) => {
+                                    e.currentTarget.onerror = null
+                                    e.currentTarget.src = rcCarFallbackImage
+                                  }}
+                                />
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                                <span
+                                  className={`absolute left-2 top-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white ${
+                                    item.recommended ? 'bg-accent' : 'bg-primary'
+                                  }`}
+                                >
+                                  {item.recommended && <Star size={10} className="fill-white" />}
+                                  <span>{item.badge}</span>
+                                </span>
+                                <span className="absolute bottom-1.5 left-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-on-surface">
+                                  {item.diffText}
+                                </span>
+                              </div>
+                            ) : (
+                              <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-surface-low px-3 text-center">
+                                <ShieldCheck size={22} className="text-secondary" />
+                                <span className="mt-1.5 text-[11px] font-bold text-on-surface">
+                                  Paket Standar
+                                </span>
+                                <span className="mt-0.5 text-[10px] text-on-surface-variant">
+                                  Tanpa Mobil Remot
+                                </span>
+                              </div>
+                            )}
+
+                            <div className="flex flex-1 flex-col justify-between p-3">
+                              <div>
+                                <div className="flex items-start justify-between gap-1.5">
+                                  <p className="text-xs font-bold leading-snug text-on-surface sm:text-sm">
+                                    {item.title}
+                                  </p>
+                                  <span
+                                    className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                                      active
+                                        ? item.recommended
+                                          ? 'border-accent bg-accent text-white'
+                                          : 'border-primary bg-primary text-white'
+                                        : 'border-outline/40 bg-white'
+                                    }`}
+                                  >
+                                    {active && <Check size={10} />}
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-[11px] leading-snug text-on-surface-variant">
+                                  {item.includeText}
+                                </p>
+                              </div>
+
+                              <p
+                                className={`mt-2.5 text-sm font-extrabold sm:text-base ${
+                                  item.recommended ? 'text-accent' : 'text-primary'
+                                }`}
+                              >
+                                {item.priceFormatted}
+                              </p>
+                            </div>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3 rounded-xl border border-surface-high bg-white p-3.5">
+                      <div className="flex items-start gap-2.5">
+                        <ShieldCheck size={18} className="mt-0.5 shrink-0 text-primary" />
+                        <div>
+                          <p className="text-xs font-bold text-on-surface sm:text-sm">
+                            Paket {methodPkg.label}: {bonus.priceFormatted}
+                          </p>
+                          <p className="mt-0.5 text-xs text-on-surface-variant">
+                            Sudah termasuk <strong>Celana Dalam Sunat</strong>. Pada metode{' '}
+                            <strong>{methodPkg.label}</strong> tidak tersedia bonus mobil remot.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Persuasive Upsell Box */}
+                    <div className="flex flex-col items-start gap-3 rounded-xl border border-accent/30 bg-gradient-to-r from-amber-50 to-white p-3.5 sm:flex-row sm:items-center">
+                      <img
+                        src={rcCarTemplateImages.mobilRemotSedang}
+                        alt="Bonus Mobil Remot"
+                        className="h-16 w-24 shrink-0 rounded-xl object-cover shadow-xs"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null
+                          e.currentTarget.src = rcCarFallbackImage
+                        }}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="flex items-center gap-1 text-xs font-bold text-accent">
+                          <Sparkles size={13} />
+                          <span>Ingin si kecil pulang bawa Mobil Remot?</span>
+                        </p>
+                        <p className="mt-0.5 text-[11px] leading-relaxed text-on-surface-variant">
+                          Pilih metode <strong>Ring / Klamp</strong> atau <strong>Sealer / Lem</strong> mulai <strong>Rp 850.000</strong> (sudah termasuk Celana Dalam Sunat + Bonus Mobil Remot)!
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleUpgradeToBonusMethod('Ring / Klamp')}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-accent-container"
+                          >
+                            <Gift size={12} />
+                            <span>Pilih Ring / Klamp + Mobil Remot</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleUpgradeToBonusMethod('Sealer / Lem')}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-accent bg-white px-3.5 py-1.5 text-[11px] font-semibold text-accent transition hover:bg-accent hover:text-white"
+                          >
+                            <Gift size={12} />
+                            <span>Pilih Sealer / Lem + Mobil Remot</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </form>
@@ -516,6 +761,16 @@ export default function WhatsAppConsultModal({ isOpen, onClose, initialStep = 'c
         {/* Sticky Footer CTA for Sunat Form */}
         {step === 'sunat-form' && (
           <div className="shrink-0 border-t border-surface-high bg-surface px-4 py-3.5 sm:px-6">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2 text-xs border border-surface-high">
+              <div className="min-w-0">
+                <span className="font-semibold text-on-surface">{methodPkg.label}</span>
+                <span className="mx-1.5 text-on-surface-variant">•</span>
+                <span className="text-on-surface-variant">{bonus.includeText}</span>
+              </div>
+              <span className="text-sm font-extrabold text-primary sm:text-base">
+                {bonus.priceFormatted}
+              </span>
+            </div>
             <button
               type="submit"
               form="sunat-booking-form"

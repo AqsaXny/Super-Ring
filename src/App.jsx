@@ -17,10 +17,12 @@ import ScheduleRecapModal from './components/ScheduleRecapModal'
 function App() {
   const [consultOpen, setConsultOpen] = useState(false)
   const [consultStep, setConsultStep] = useState('choose')
+  const [consultPrefill, setConsultPrefill] = useState(null)
   const [recapOpen, setRecapOpen] = useState(false)
 
-  const openConsult = (initialStep = 'choose') => {
+  const openConsult = (initialStep = 'choose', prefill = null) => {
     setConsultStep(initialStep)
+    setConsultPrefill(prefill)
     setConsultOpen(true)
   }
 
@@ -29,9 +31,13 @@ function App() {
       <Navbar onOpenConsult={() => openConsult('choose')} />
       <main>
         <Hero onOpenConsult={() => openConsult('choose')} />
-        <DualServices onOpenConsult={() => openConsult('choose')} />
+        <DualServices onOpenConsult={openConsult} />
         <PractitionerProfile />
-        <CircumcisionMethods />
+        <CircumcisionMethods
+          onSelectPackage={(metodeSunat, bonusId = 'tanpa-hadiah') =>
+            openConsult('sunat-form', { metodeSunat, bonusId })
+          }
+        />
         <WoundCareSection />
         <Certificates />
         <Testimonials />
@@ -54,6 +60,7 @@ function App() {
           isOpen={consultOpen}
           onClose={() => setConsultOpen(false)}
           initialStep={consultStep}
+          initialPrefill={consultPrefill}
         />
       )}
       {recapOpen && (

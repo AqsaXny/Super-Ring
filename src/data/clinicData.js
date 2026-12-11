@@ -18,6 +18,10 @@ const testi1Url = images['../assets/testimoni_sunat4.jpeg'];
 const testi2Url = images['../assets/testimoni_sunat2.jpeg'];
 const testi3Url = images['../assets/testimoni_sunat3.jpeg'];
 
+const mobil1Url = images['../assets/mobil.jpg'];
+const mobil2Url = images['../assets/mobilASAP.jpg'];
+
+
 export const navLinks = [
     { label: 'Home', href: '#home' },
     { label: 'Layanan', href: '#services' },
@@ -31,7 +35,7 @@ export const navLinks = [
 export const hero = {
     title: 'Layanan Sunat Modern & Perawatan Luka Profesional - Ke Rumah Anda',
     subtitle:
-        'Perawatan medis steril, nyaman, dan aman untuk keluarga Anda dengan layanan homecare dan dokter/perawat tersertifikasi.',
+        'Perawatan medis steril, nyaman, dan aman untuk keluarga Anda dengan layanan homecare dan perawat tersertifikasi.',
     badges: [
         '5+ Thn Pengalaman',
         '100% Alat Steril & Single-Use',
@@ -63,7 +67,7 @@ export const services = [
 ]
 
 export const profile = {
-    name: 'Perawat Randi Baskoro, S.Kep',
+    name: 'Perawat Randi Baskoro, Amd.Kep',
     role: 'Perawat Profesional & Klinik Homecare',
     description:
         'Saya adalah perawat berpengalaman dengan spesialisasi wound care modern dan layanan sunat anak & dewasa. Sertifikasi keselamatan, protokol steril, dan perawatan pasien komprehensif adalah prioritas utama.',
@@ -77,24 +81,164 @@ export const profile = {
 
 export const methods = [
     {
+        id: 'Ring / Klamp',
         title: 'Metode Ring/Klamp',
-        subtitle: 'Paling Popular untuk Anak',
+        subtitle: 'Paling Populer untuk Anak • Tersedia Bonus Mobil Remot!',
         age: 'Usia 1-12 Tahun',
-        benefits: ['Cepat', 'Minim Risiko', 'Proses Pengeringan Stabil'],
+        priceLabel: 'Mulai Rp 750.000',
+        includeNote: 'Include Celana Dalam Sunat • Bisa Pilih Bonus Mobil Remot',
+        featured: true,
+        benefits: ['Cepat & Tanpa Jahitan', 'Minim Risiko & Bebas Mandi', 'Bisa Pilih Bonus Mobil Remot'],
     },
     {
-        title: 'Metode Laser / Cauter',
-        subtitle: 'Pilihan Dewasa & Pasca Operasi',
-        age: 'Usia 13+ Tahun',
-        benefits: ['Presisi Tinggi', 'Minimal Perdarahan', 'Penyembuhan Lebih Rapi'],
-    },
-    {
-        title: 'Metode Sealer / Glue',
-        subtitle: 'Alternatif Non-Suntik',
+        id: 'Sealer / Lem',
+        title: 'Metode Sealer / Lem',
+        subtitle: 'Tanpa Jahitan & Rapi • Tersedia Bonus Mobil Remot!',
         age: 'Semua Usia',
-        benefits: ['Tanpa Jahitan', 'Cepat Selesai', 'Nyeri Lebih Rendah'],
+        priceLabel: 'Mulai Rp 750.000',
+        includeNote: 'Include Celana Dalam Sunat • Bisa Pilih Bonus Mobil Remot',
+        featured: true,
+        benefits: ['Tanpa Jahitan & Cepat Selesai', 'Nyeri Lebih Rendah', 'Bisa Pilih Bonus Mobil Remot'],
+    },
+    {
+        id: 'Manual / Jahit',
+        title: 'Metode Manual / Jahit',
+        subtitle: 'Pilihan Ekonomis & Terpercaya',
+        age: 'Semua Usia / Dewasa',
+        priceLabel: 'Rp 450.000',
+        includeNote: 'Include Celana Dalam Sunat (Tanpa Bonus Mobil-mobilan)',
+        featured: false,
+        benefits: ['Metode Konvensional Presisi', 'Biaya Paling Terjangkau', 'Include Celana Dalam Sunat'],
     },
 ]
+
+export const rcCarTemplateImages = {
+    mobilRemot:
+        mobil1Url,
+    mobilRemotSedang:
+        mobil2Url,
+}
+
+export const rcCarFallbackImage =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+          <rect width="400" height="240" rx="24" fill="#eef6ff"/>
+          <circle cx="340" cy="40" r="55" fill="#39b8fd" fill-opacity="0.16"/>
+          <circle cx="55" cy="200" r="65" fill="#00685f" fill-opacity="0.12"/>
+          <path d="M85 152 L115 104 C122 93 134 88 148 88 L244 88 C260 88 273 95 282 108 L314 148 C323 151 328 159 328 168 L328 176 C328 182 323 186 317 186 L83 186 C77 186 72 182 72 176 L72 164 C72 157 77 153 85 152 Z" fill="#00685f"/>
+          <path d="M132 102 L152 98 L242 98 L266 126 L120 126 Z" fill="#dff4ff"/>
+          <circle cx="132" cy="184" r="26" fill="#111c2d"/>
+          <circle cx="132" cy="184" r="12" fill="#cbd8f6"/>
+          <circle cx="272" cy="184" r="26" fill="#111c2d"/>
+          <circle cx="272" cy="184" r="12" fill="#cbd8f6"/>
+          <rect x="176" y="42" width="48" height="30" rx="8" fill="#825100"/>
+          <line x1="200" y1="42" x2="200" y2="20" stroke="#825100" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="200" cy="18" r="5" fill="#f59e0b"/>
+        </svg>`
+    )
+
+function createBonusTiers(methodLabel) {
+    return [
+        {
+            id: 'tanpa-hadiah',
+            title: 'Tanpa Hadiah Sunat',
+            shortLabel: 'Tanpa Hadiah (Celana Sunat)',
+            price: 750000,
+            priceFormatted: 'Rp 750.000',
+            diffText: 'Paket Standar',
+            includeText: 'Include Celana Dalam Sunat',
+            description: `Layanan sunat ${methodLabel} lengkap sudah termasuk Celana Dalam Sunat.`,
+            image: null,
+            badge: 'Standar',
+            recommended: false,
+            whatsappLabel: 'Tanpa Hadiah Sunat (Include Celana Dalam Sunat)',
+        },
+        {
+            id: 'mobil-remot',
+            title: 'Bonus Mobil Remot',
+            shortLabel: 'Bonus Mobil Remot',
+            price: 850000,
+            priceFormatted: 'Rp 850.000',
+            diffText: 'Cuma +Rp 100rb',
+            includeText: 'Include Celana Dalam Sunat + Bonus Mobil Remot',
+            description: 'Anak langsung senang! Pulang sunat bawa Mobil Remot seru + Celana Dalam Sunat.',
+            image: rcCarTemplateImages.mobilRemot,
+            badge: 'Favorit Anak',
+            recommended: false,
+            whatsappLabel: 'Bonus Mobil Remot + Celana Dalam Sunat',
+        },
+        {
+            id: 'mobil-remot-sedang',
+            title: 'Bonus Mobil Remot Sedang',
+            shortLabel: 'Bonus Mobil Remot Sedang',
+            price: 950000,
+            priceFormatted: 'Rp 950.000',
+            diffText: 'Lebih Besar & Gagah!',
+            includeText: 'Include Celana Dalam Sunat + Bonus Mobil Remot Sedang',
+            description: 'Pilihan paling disukai anak! Mobil Remot ukuran sedang yang lebih besar & keren + Celana Dalam Sunat.',
+            image: rcCarTemplateImages.mobilRemotSedang,
+            badge: 'Rekomendasi Terbaik',
+            recommended: true,
+            whatsappLabel: 'Bonus Mobil Remot Sedang + Celana Dalam Sunat',
+        },
+    ]
+}
+
+export const sunatMethodPackages = {
+    'Ring / Klamp': {
+        id: 'Ring / Klamp',
+        label: 'Ring / Klamp',
+        badge: 'Populer • BONUS',
+        priceLabel: 'Mulai Rp 750.000',
+        shortDesc: 'Metode modern minim nyeri, bebas mandi, plus pilihan hadiah Mobil Remot!',
+        supportsBonus: true,
+        bonuses: createBonusTiers('Ring/Klamp'),
+    },
+    'Sealer / Lem': {
+        id: 'Sealer / Lem',
+        label: 'Sealer / Lem',
+        badge: 'Tanpa Jahitan • BONUS',
+        priceLabel: 'Mulai Rp 750.000',
+        shortDesc: 'Penutupan luka rapi dengan lem medis khusus, plus pilihan hadiah Mobil Remot!',
+        supportsBonus: true,
+        bonuses: createBonusTiers('Sealer/Lem'),
+    },
+    'Manual / Jahit': {
+        id: 'Manual / Jahit',
+        label: 'Manual / Jahit',
+        badge: 'Hemat',
+        priceLabel: 'Rp 450.000',
+        shortDesc: 'Metode konvensional terpercaya dengan biaya paling terjangkau.',
+        supportsBonus: false,
+        bonuses: [
+            {
+                id: 'tanpa-hadiah',
+                title: 'Tanpa Hadiah Sunat',
+                shortLabel: 'Include Celana Dalam Sunat',
+                price: 450000,
+                priceFormatted: 'Rp 450.000',
+                diffText: 'Paket Hemat',
+                includeText: 'Include Celana Dalam Sunat (Tanpa Bonus Mobil-mobilan)',
+                description: 'Sudah termasuk Celana Dalam Sunat. Tidak ada bonus mobil-mobilan pada metode Manual/Jahit.',
+                image: null,
+                badge: 'Include Celana Sunat',
+                recommended: false,
+                whatsappLabel: 'Include Celana Dalam Sunat (Tanpa Bonus Mobil-mobilan)',
+            },
+        ],
+    },
+}
+
+export function getSunatPackageSelection(metodeSunat, bonusId) {
+    const methodPkg = sunatMethodPackages[metodeSunat] || sunatMethodPackages['Ring / Klamp']
+    const matchedBonus =
+        methodPkg.bonuses.find((item) => item.id === bonusId) || methodPkg.bonuses[0]
+    return {
+        methodPkg,
+        bonus: matchedBonus,
+    }
+}
 
 export const woundCare = {
     summary:
@@ -157,21 +301,21 @@ export const testimonials = [
     {
         quote:
             'Pelayanan homecare sangat nyaman. Proses sunat anak saya cepat dan alat terlihat sangat steril.',
-        name: 'Ibu Sarah',
+        // name: 'Ibu Sarah',
         detail: 'Sunat Anak',
         photo: testi1Url,
     },
     {
         quote:
-            'Perawatan luka diabetes bapak saya memudahkannya. Tim sangat komunikatif dan profesional.',
-        name: 'Bpk. Ahmad',
+            'Layanan sunat di rumah sangat praktis dan nyaman. Penanganannya cepat, ramah anak, dan seluruh peralatan medisnya terjamin steril.',
+        // name: 'Bpk. Ahmad',
         detail: 'Sunat Anak',
         photo: testi2Url,
     },
     {
         quote:
-            'Layanan sangat ramah dan cepat. Tessa menjaga semua protokol kebersihan dengan baik.',
-        name: 'Keluarga Tono',
+            'Sangat puas dengan pelayanan homecare-nya. Anak saya tidak rewel karena prosesnya cepat, dan alat-alat yang digunakan terlihat bersih serta higienis',
+        // name: 'Keluarga Tono',
         detail: 'Sunat Anak',
         photo: testi3Url,
     },

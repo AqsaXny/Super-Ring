@@ -92,7 +92,9 @@ export function buildSunatWhatsAppMessage(form) {
     `- Berat Badan : ${form.beratBadan.trim()} kg`,
     `- Ukuran Celana dalam sunat : ${ukuranFinal}`,
     `- Obat pil/sirup : ${form.obat}`,
-    `- Metode sunat (jahit/ring/lem) : ${form.metodeSunat}`,
+    `- Metode sunat : ${form.metodeSunat}`,
+    `- Paket & Bonus : ${form.bonusLabel || 'Include Celana Dalam Sunat'}`,
+    `- Estimasi Harga : ${form.estimasiHarga || '-'}`,
     '',
     'Mohon konfirmasi jadwal pelaksanaannya. Terima kasih.',
   ].join('\n')
@@ -159,6 +161,8 @@ export async function recordScheduleToSpreadsheet(entry) {
     ukuranCelana: entry.ukuranCelana || '-',
     obat: entry.obat || '-',
     metodeSunat: entry.metodeSunat || '-',
+    jenisBonus: entry.jenisBonus || '-',
+    estimasiHarga: entry.estimasiHarga || '-',
     status: entry.status || 'Terjadwal via Web',
     syncedToGoogleSheets: Boolean(webhookUrl),
   }
@@ -203,6 +207,8 @@ export function exportSchedulesToCsv(records = getSavedSchedules()) {
     'Ukuran Celana Dalam',
     'Obat (Pil/Sirup)',
     'Metode Sunat',
+    'Paket / Bonus',
+    'Estimasi Harga',
     'Status',
   ]
 
@@ -224,6 +230,8 @@ export function exportSchedulesToCsv(records = getSavedSchedules()) {
     item.ukuranCelana,
     item.obat,
     item.metodeSunat,
+    item.jenisBonus || '-',
+    item.estimasiHarga || '-',
     item.status,
   ])
 
